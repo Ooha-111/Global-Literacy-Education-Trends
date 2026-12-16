@@ -3,6 +3,9 @@
 **Domain:** Education Analytics & Socio-Economic Data Analysis  
 **Stack:** Python · Pandas · NumPy · Matplotlib · Seaborn · Plotly · SQL (SQLite / MySQL) · Streamlit
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://global-literacy-education-trends-3dxtxvhtrvp3qytwgo8bai.streamlit.app/)  
+**🚀 Live demo:** https://global-literacy-education-trends-3dxtxvhtrvp3qytwgo8bai.streamlit.app/
+
 Literacy rates are a vital measure of a country's human development, economic growth and educational outreach.
 This project analyses **adult literacy, youth literacy, illiterate population, GDP per capita and years of
 schooling** across countries (1990 – 2024) to uncover **patterns, correlations and disparities** in education
