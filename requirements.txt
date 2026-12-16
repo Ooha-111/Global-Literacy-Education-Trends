@@ -1,0 +1,13 @@
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+statsmodels>=0.14
+streamlit>=1.50
+requests>=2.31
+nbformat>=5.9
+jupyter
+# Optional - only needed to load the data into MySQL (python src/database.py --mysql)
+# sqlalchemy>=2.0
+# pymysql>=1.1
