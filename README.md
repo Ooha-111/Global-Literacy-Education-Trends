@@ -67,7 +67,8 @@ Full write-up: **[reports/insights.md](reports/insights.md)**
 ```bash
 git clone https://github.com/Ooha-111/Global-Literacy-Education-Trends.git
 cd Global-Literacy-Education-Trends
-pip install -r requirements.txt
+pip install -r requirements.txt        # app + pipeline
+pip install -r requirements-dev.txt    # + Jupyter & MySQL tools
 
 python run_pipeline.py              # rebuild cleaned data, DB and print all query results
 streamlit run app/Home.py           # launch the dashboard
@@ -167,6 +168,16 @@ Three tables: `literacy_rates`, `illiteracy_population`, `gdp_schooling`. See `s
 | 11 | join | High illiterate population despite > 10 years of schooling |
 | 12 | join | Literacy vs GDP per capita growth for India over the last 20 years |
 | 13 | join | Youth male vs female literacy gap for countries with GDP > $30,000 (2020) |
+
+---
+
+## ☁️ Deploy on Streamlit Community Cloud
+1. Sign in at <https://share.streamlit.io> with GitHub.
+2. Click **Create app** and choose **Deploy a public app from GitHub**. Then fill in:
+   * Repository: `Ooha-111/Global-Literacy-Education-Trends`
+   * Branch: `main`
+   * Main file path: `app/Home.py`
+3. Click **Deploy**. Streamlit installs `requirements.txt`, and the committed SQLite DB means no extra setup is needed.
 
 ---
 

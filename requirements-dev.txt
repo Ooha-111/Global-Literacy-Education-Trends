@@ -1,0 +1,6 @@
+# Extra tools for the notebook and MySQL loading
+-r requirements.txt
+nbformat>=5.9
+jupyter
+sqlalchemy>=2.0
+pymysql>=1.1
