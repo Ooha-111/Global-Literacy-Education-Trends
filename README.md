@@ -57,6 +57,7 @@ Full write-up: **[reports/insights.md](reports/insights.md)**
 │       ├── 1_SQL_Query_Executor.py
 │       ├── 2_EDA_Visualizations.py
 │       └── 3_Country_Profile.py
+├── powerbi/                     # Power BI data model, DAX measures, theme, build guide
 ├── reports/
 │   ├── insights.md              # summary of findings & recommendations
 │   └── figures/                 # all charts (PNG)
@@ -91,8 +92,7 @@ export MYSQL_URL="mysql+pymysql://root:<password>@localhost:3306/literacy_db"
 python src/database.py --mysql
 # or: mysql -u root -p literacy_db < sql/create_tables.sql && mysql -u root -p literacy_db < sql/insert_data.sql
 ```
-All queries in `sql/queries.sql` are portable between MySQL 8+ and SQLite 3.25+. The same database can be
-connected to **Power BI** (Get Data → MySQL database) to build a dashboard from the query outputs.
+All queries in `sql/queries.sql` are portable between MySQL 8+ and SQLite 3.25+.
 
 ---
 
@@ -174,6 +174,21 @@ Three tables: `literacy_rates`, `illiteracy_population`, `gdp_schooling`. See `s
 
 ---
 
+## 📊 Power BI dashboard
+The [`powerbi/`](powerbi/) folder holds a ready-to-import data model and a step-by-step build guide.
+
+The data model is a star schema with:
+* `dim_country` and `dim_year`;
+* 3 fact tables;
+* a projection table;
+* the 13 SQL query outputs.
+
+The folder also has 30 DAX measures and a colour theme.
+
+The guide ([powerbi/POWERBI_GUIDE.md](powerbi/POWERBI_GUIDE.md)) covers a 5-page dashboard. The pages are Overview; Literacy, Gender & Generations; Economy & Schooling; Illiteracy, Rankings & Outlook; and SQL Results. Together they cover all 10 visualization ideas from the project brief. Run `python src/powerbi_export.py` to regenerate the data.
+
+---
+
 ## ☁️ Deploy on Streamlit Community Cloud
 1. Sign in at <https://share.streamlit.io> with GitHub.
 2. Click **Create app** and choose **Deploy a public app from GitHub**. Then fill in:
@@ -209,4 +224,4 @@ Licensed under CC BY 4.0.
 
 ## 🏷️ Tags
 `Python` `Pandas` `NumPy` `Matplotlib` `Seaborn` `Plotly` `SQL` `MySQL` `Data Cleaning` `EDA`
-`Streamlit` `Data Visualization` `Feature Engineering` `Education Analytics` `Socio-Economic Analysis`
+`Power BI` `Streamlit` `Data Visualization` `Feature Engineering` `Education Analytics` `Socio-Economic Analysis`

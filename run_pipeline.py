@@ -8,6 +8,7 @@ import argparse
 from src.data_cleaning import build_all
 from src.data_collection import download_all
 from src.database import build_sqlite, get_connection, run_query, write_insert_script
+from src.powerbi_export import export as export_powerbi
 from src.queries import QUERIES
 
 if __name__ == "__main__":
@@ -29,3 +30,5 @@ if __name__ == "__main__":
         print(f"\n{q.label}  ->  {len(df)} rows")
         print(df.head(10).to_string(index=False))
     conn.close()
+    print("\n== Power BI data model ==")
+    export_powerbi()

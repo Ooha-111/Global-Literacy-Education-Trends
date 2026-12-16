@@ -1,0 +1,16 @@
+{
+  "name": "Global Literacy",
+  "dataColors": [
+    "#2E86AB", "#E4572E", "#F3A712", "#3BB273", "#A23B72",
+    "#6C5B7B", "#76B7B2", "#9C755F", "#BAB0AC", "#59A14F"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#2E86AB",
+  "good": "#3BB273",
+  "neutral": "#F3A712",
+  "bad": "#E4572E",
+  "maximum": "#1B4F72",
+  "center": "#76B7B2",
+  "minimum": "#F7FBFF"
+}

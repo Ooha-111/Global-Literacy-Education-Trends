@@ -1,0 +1,99 @@
+// =====================================================================
+// Global Literacy & Education Trends - DAX measures
+// Create a blank table named "_Measures" (Home > Enter data > OK) and add
+// each measure below to it (Modeling > New measure, paste one at a time).
+// Table names match the CSV files in powerbi/data.
+// =====================================================================
+
+// ---------- Coverage ----------
+Countries = DISTINCTCOUNT ( dim_country[iso_code] )
+
+Countries Reporting Literacy =
+CALCULATE ( DISTINCTCOUNT ( literacy_rates[iso_code] ), NOT ISBLANK ( literacy_rates[adult_literacy_rate] ) )
+
+// ---------- Literacy ----------
+Avg Adult Literacy % = AVERAGE ( literacy_rates[adult_literacy_rate] )
+
+Avg Youth Literacy % = AVERAGE ( literacy_rates[youth_literacy_avg] )
+
+Avg Youth Male % = AVERAGE ( literacy_rates[youth_literacy_male] )
+
+Avg Youth Female % = AVERAGE ( literacy_rates[youth_literacy_female] )
+
+Gender Gap (pp) = [Avg Youth Male %] - [Avg Youth Female %]
+
+Adult-Youth Gap (pp) = AVERAGE ( literacy_rates[adult_youth_gap] )
+
+Avg Literacy Growth (pp/yr) = AVERAGE ( literacy_rates[literacy_growth_rate] )
+
+// Latest observation per country inside the current filter context
+Adult Literacy % (Latest) =
+AVERAGEX (
+    VALUES ( dim_country[iso_code] ),
+    VAR lastYear =
+        CALCULATE ( MAX ( literacy_rates[year] ), NOT ISBLANK ( literacy_rates[adult_literacy_rate] ) )
+    RETURN
+        CALCULATE ( AVERAGE ( literacy_rates[adult_literacy_rate] ), literacy_rates[year] = lastYear )
+)
+
+// ---------- Illiteracy ----------
+Avg Illiteracy % = AVERAGE ( illiteracy_population[illiteracy_rate] )
+
+Avg Literacy % (all sources) = AVERAGE ( illiteracy_population[literacy_rate] )
+
+Illiterate People (Latest) =
+SUMX (
+    VALUES ( dim_country[iso_code] ),
+    VAR lastYear =
+        CALCULATE ( MAX ( illiteracy_population[year] ), NOT ISBLANK ( illiteracy_population[illiterate_population] ) )
+    RETURN
+        CALCULATE ( SUM ( illiteracy_population[illiterate_population] ), illiteracy_population[year] = lastYear )
+)
+
+Literate People (Latest) =
+SUMX (
+    VALUES ( dim_country[iso_code] ),
+    VAR lastYear =
+        CALCULATE ( MAX ( illiteracy_population[year] ), NOT ISBLANK ( illiteracy_population[literate_population] ) )
+    RETURN
+        CALCULATE ( SUM ( illiteracy_population[literate_population] ), illiteracy_population[year] = lastYear )
+)
+
+Illiterate People = SUM ( illiteracy_population[illiterate_population] )
+
+Literate People = SUM ( illiteracy_population[literate_population] )
+
+Illiterate Share of World % =
+DIVIDE ( [Illiterate People (Latest)], CALCULATE ( [Illiterate People (Latest)], ALL ( dim_country ) ) )
+
+// ---------- Economy & schooling ----------
+Avg GDP per Capita = AVERAGE ( gdp_schooling[gdp_per_capita] )
+
+Avg Years of Schooling = AVERAGE ( gdp_schooling[avg_years_schooling] )
+
+Avg Schooling (Benchmark Years) =
+CALCULATE ( AVERAGE ( gdp_schooling[avg_years_schooling] ), gdp_schooling[schooling_interpolated] = FALSE () )
+
+Avg GDP per Schooling Year = AVERAGE ( gdp_schooling[gdp_per_schooling_year] )
+
+Avg Education Index = AVERAGE ( gdp_schooling[education_index] )
+
+Avg GDP Growth % = AVERAGE ( gdp_schooling[gdp_growth_rate] )
+
+// ---------- Projections ----------
+Projected Literacy % = AVERAGE ( literacy_projection[literacy_projected] )
+
+Trend (pp/yr) = AVERAGE ( literacy_projection[trend_pp_per_year] )
+
+// ---------- Rankings & formatting helpers ----------
+Adult Literacy Rank =
+IF (
+    ISINSCOPE ( dim_country[country] ),
+    RANKX ( ALLSELECTED ( dim_country[country] ), [Adult Literacy % (Latest)], , DESC, DENSE )
+)
+
+Literacy Colour =
+VAR v = [Adult Literacy % (Latest)]
+RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= 90, "#3BB273", v >= 70, "#F3A712", "#E4572E" )
+
+Selected Year Label = "Year: " & IF ( HASONEVALUE ( dim_year[year] ), VALUES ( dim_year[year] ), "All" )
