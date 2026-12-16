@@ -183,7 +183,7 @@ The data model is a star schema with:
 * a projection table;
 * the 13 SQL query outputs.
 
-The folder also has 30 DAX measures and a colour theme.
+The folder also has 29 DAX measures and a colour theme.
 
 The guide ([powerbi/POWERBI_GUIDE.md](powerbi/POWERBI_GUIDE.md)) covers a 5-page dashboard. The pages are Overview; Literacy, Gender & Generations; Economy & Schooling; Illiteracy, Rankings & Outlook; and SQL Results. Together they cover all 10 visualization ideas from the project brief. Run `python src/powerbi_export.py` to regenerate the data.
 
